@@ -7,14 +7,14 @@ from matplotlib import pyplot as plt
 import pandas as pd
 from scipy.signal import savgol_filter
 
-plt.ion()
+#plt.ion()
 
 # constants
 A_s = 0.10**2       # surface area of gasification samples (m^2)
 N   = 100           # number of data points for common comparisons
 
 # plotting parameters
-plt.rc('text', usetex=True)
+plt.rc('text', usetex=False)
 plt.rc('font', family='serif')
 plt.rc('lines', linewidth=1.5)
 plt.rc('xtick', labelsize=18)
@@ -310,7 +310,7 @@ for case,t_plot in cases.items():
     plt.tight_layout()
     os.makedirs(os.path.join(str(SCRIPT_FIGS), 'GASIFICATION'), exist_ok=True)
     fig_T.savefig(os.path.join(str(SCRIPT_FIGS), 'GASIFICATION',f'T_back_vs_t_{case}.pdf'))
-
+    plt.close(fig_T)
 
     #### Top surface temperature versus time
     fig_T_top=plt.figure(i_case+1)
@@ -343,7 +343,8 @@ for case,t_plot in cases.items():
     plt.tight_layout()
     os.makedirs(os.path.join(str(SCRIPT_FIGS), 'GASIFICATION'), exist_ok=True)
     fig_T_top.savefig(os.path.join(str(SCRIPT_FIGS), 'GASIFICATION',f'T_top_vs_t_{case}.pdf'))
-           
+    plt.close(fig_T_top)
+
     # mass loss rate versus time
     fig_M=plt.figure(i_case+2)
    
@@ -376,7 +377,7 @@ for case,t_plot in cases.items():
 
     
     fig_M.savefig(os.path.join(str(SCRIPT_FIGS), 'GASIFICATION',f'mlr_vs_t_{case}.pdf'))
-
+    plt.close(fig_M)
     # update case counter
     i_case += 10
 
@@ -442,7 +443,7 @@ def plot_two_series(df, y_mean, y_std, title, ylabel):
     os.makedirs(out_dir, exist_ok=True)
     fig.savefig(os.path.join(out_dir, f"{y_mean}.pdf"))
 
-    plt.show()
+    #plt.show()
     plt.close(fig)
     print(y_mean, thickness)
 # --- Tracés ---
