@@ -4,15 +4,15 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from scipy.signal import savgol_filter
 
-plt.ion()
+#plt.ion()
 
 # =========================
-# PARAMETRES
+# PARAMETRES/ PARAMETERS
 # =========================
 N_interp = 1401
 
 # =========================
-# CHEMIN VERS LES DONNEES
+# CHEMIN VERS LES DONNEES/ DATA PATH
 # =========================
 # Script location: ...\Github\matl-db\Scripts\MaCFP-4\tga_predictions.py
 # Data location:   ...\Github\matl-db\Wood\Calibration_Data\InstitutionName\
@@ -28,12 +28,12 @@ SCRIPT_FIGS = os.path.normpath(
 )
 
 # =========================
-# LISTE DES CAS
+# LISTE DES CAS/ LIST OF CASES
 # =========================
 cases = [ "10K", "100K" ]
 
 # =========================
-# LISTE DES MODELES
+# LISTE DES MODELES/ LIST OF MODELS
 # =========================
 # Note : le nom du dossier institution ne correspond pas toujours
 # exactement au nom du modele. Par exemple, "UCB-1", "UCB-2", "UCB-3"
@@ -81,12 +81,12 @@ name_labels = [
 ]
 
 # =========================
-# STOCKAGE GLOBAL
+# STOCKAGE GLOBAL/ GLOBAL STORAGE
 # =========================
 results = []
 
 # =========================
-# BOUCLE PRINCIPALE
+# BOUCLE PRINCIPALE/ MAIN LOOP
 # =========================
 for case in cases:
 
@@ -98,7 +98,7 @@ for case in cases:
     Tonset_list = []
 
     # =====================
-    # FIGURE TEMPS
+    # FIGURE TEMPS/ TMEPORARY FIGURES
     # =====================
     fig_t=plt.figure(figsize=(8,6))
 
@@ -196,7 +196,7 @@ for case in cases:
                  label=name)
 
         # =====================
-        # STOCKAGE RESULTATS
+        # STOCKAGE RESULTATS/ SAVE RESULTS
         # =====================
         results.append({
             "case": case,
@@ -209,7 +209,7 @@ for case in cases:
         })
 
     # =====================
-    # MOYENNE
+    # MOYENNE/ AVERAGE
     # =====================
     mlr_all_t = np.array(mlr_all_t)
 
@@ -226,7 +226,7 @@ for case in cases:
                          label="Std")
 
     # =====================
-    # LEGENDES PROPRES
+    # LEGENDES PROPRES/ LEGENDS
     # =====================
     handles, labels = plt.gca().get_legend_handles_labels()
 
@@ -248,7 +248,7 @@ for case in cases:
 
 
     # =====================
-    # FIGURE TEMPERATURE
+    # FIGURE TEMPERATURE/ TEMPERATURE FIGURE
     # =====================
     fig_T=plt.figure(figsize=(8,6))
 
@@ -328,7 +328,8 @@ df.to_csv(os.path.join(str(SCRIPT_FIGS), 'TGA',f"TGA_stats.csv"), index=False)
 
 print("✅ Analyse terminée")
 
-#plt.show()
+#plt.show()python 
 plt.show(block=True)
+plt.close()
 
 
