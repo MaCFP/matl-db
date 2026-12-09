@@ -68,10 +68,10 @@ cone_color = {'25kW': 'green', '30kW': 'blue', '45kW': 'cyan', '50kW': 'black', 
 def get_grain_orientation(path):
     name = path.stem.lower()
 
-    if 'perpendicular' in name:
-        return 'Perpendicular'
+    if 'parallel' in name.lower():
+        return 'Parallel'
 
-    return 'Parallel'
+    return 'Perpendicular'
 
 # Print tables
 # print('\nAvailable gasification heat fluxes:')
@@ -191,7 +191,7 @@ def get_cone_grain_series_key(path):
     if 'perpendicular' in stem.lower() or 'parallel' in stem.lower():
         return stem
 
-    return stem + '_Parallel'
+    return stem + '_Perpendicular'
 
 
 def get_cone_grain_paths(series_name):
@@ -1074,6 +1074,8 @@ for series in unique_conditions_cone_material:
 
     fig2.savefig(str(base_dir) + '/Cone/Cone_{}_{}_{}_HRR.{}'.format(material, flux, orient, ex))
 
+    #plt.show()
+  
     plt.close(fig1)
     plt.close(fig2)
 
@@ -3291,7 +3293,7 @@ def format_cone_grain_orientation(conditions):
     if 'parallel' in text.lower():
         return 'Parallel'
 
-    return 'Parallel$^*$'
+    return 'Perpendicular$^*$'
 
 
 final_table_sorted['conditions_formatted'] = final_table_sorted['conditions'].apply(format_cone_conditions_without_grain)
@@ -3360,7 +3362,7 @@ latex_string = latex_string.replace('\\bottomrule', '\\hline')
 # Add footnote
 latex_string = latex_string.replace(
     '\\end{tabular}',
-    '\\end{tabular}\n\\\\\n$^*$ Parallel grain orientation assumed when not explicitly specified in the original dataset filenames.'
+    '\\end{tabular}\n\\\\\n$^*$ Perpendicular grain orientation assumed when not explicitly specified in the original dataset filenames.'
 )
 
 # Add blank lines between different condition groups
@@ -3603,7 +3605,7 @@ latex_string = '\n'.join(new_lines)
 
 latex_string = latex_string.replace(
     '\\end{tabular}',
-    '\\end{tabular}\n\\\\\n$^*$ Parallel grain orientation assumed when not explicitly specified in the original dataset filenames.'
+    '\\end{tabular}\n\\\\\n$^*$ Perpendicular grain orientation assumed when not explicitly specified in the original dataset filenames.'
 )
 
 with open(str(base_dir) + '/Cone/Cone_ASTM_Repeatability.tex', 'w') as f:

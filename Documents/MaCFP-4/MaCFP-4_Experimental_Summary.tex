@@ -133,7 +133,6 @@ verbose]{hyperref}
 			%Marc Poisson, Benjamin Batiot, Thomas Rogaume; Université de Poitiers \\ 
 			Björn Beele, Frauke Binder, Adam Slabon, Fabian Brännström; University of Wuppertal (BUWfd)\\
 			Laura Hasburgh, Eleanor Lazarcik; USDA Forest Products Laboratory (FPL)\\
-			%Marc Poisson, Benjamin Batiot, Thomas Rogaume; Université de Poitiers \\
 			Wenxuan Wu, David Morrisset; The University of Queensland (UQ) \\
 			\normalsize
 			
@@ -624,7 +623,7 @@ TGA experiments submitted to this workshop were generally performed at constant 
 
 As can be seen in Fig.~\ref{Fig:TGA_dTdt}, some of the heating rate data follows a step like function, e.g 5~K/min submitted by 'Cayuga'. This behavior arises from the low temporal resolution of the submitted data, this effect becomes bigger for higher heating rates. When the data are interpolated to 0.5~K temperature intervals (prior to submission), the time resolution should be chosen to preserve the original resolution of the heating-rate data, $\beta$. Specifically, the required time resolution is the original temperature resolution divided by the heating rate.
 
-As shown in Figure~\ref{Fig:TGA_dTdt}, the actual heating rate can vary significantly during the early stages of testing, typically within approximately the first 50--150~K of temperature increase, before approaching its nominal value. In most cases, this behaviour reflects the dynamic response of the instrument furnace and its temperature-control system and is therefore strongly instrument dependent. Such deviations are difficult to eliminate completely, as they depend on factors such as furnace design, controller settings, and the prescribed temperature program. The effect generally becomes more pronounced at higher nominal heating rates, where the furnace and control system must respond more rapidly to maintain the programmed temperature increase. For a small number of tests, larger deviations from the nominal heating program, including temporary overshoots, undershoots, or discontinuities, were observed. Some of these features arise from intentionally programmed steps in the experimental procedure; for example, the discontinuity observed for `Orpington' at 10~K/min results from rapid heating to 373~K followed by an extended isothermal hold for sample drying before the subsequent constant-rate heating stage.
+As shown in Figure~\ref{Fig:TGA_dTdt}, the actual heating rate can vary significantly during the early stages of testing, typically within approximately the first 50~K-150~K of temperature increase, before approaching its nominal value. In most cases, this behaviour reflects the dynamic response of the instrument furnace and its temperature-control system and is therefore strongly instrument dependent. Such deviations are difficult to eliminate completely, as they depend on factors such as furnace design, controller settings, and the prescribed temperature program. The effect generally becomes more pronounced at higher nominal heating rates, where the furnace and control system must respond more rapidly to maintain the programmed temperature increase. For a small number of tests, larger deviations from the nominal heating program, including temporary overshoots, undershoots, or discontinuities, were observed. Some of these features arise from intentionally programmed steps in the experimental procedure; for example, the discontinuity observed for `Orpington' at 10~K/min results from rapid heating to 373~K followed by an extended isothermal hold for sample drying before the subsequent constant-rate heating stage.
 
 Typically, the heating rate stabilised before substantial sample decomposition occurred. In most cases, the stabilised value was close to the nominal heating rate; however, for some experiments, a persistent offset remained and the prescribed heating rate was not fully reached even after the initial transient period.
 For experiments conducted by a single institution at the same nominal heating rate but under different gaseous environments or pressures, no consistent systematic differences in the time-resolved heating-rate profiles were apparent; rather, the profiles were generally highly repeatable within each institution.
@@ -1419,58 +1418,59 @@ The arithmetic mean and standard deviation (`Std Dev') of each of these values a
 
 \subsection{Cone Calorimeter}
 
-Key measurement data from cone calorimeter tests include heat release rate normalized by the initial exposed sample area, $\dot{Q}''$~(kW/m$^2$), sample mass, $m$~(g), and in-depth or back-surface temperature, $T_{\rm back}$~(K). Each quantity was reported as a time-resolved measurement. In addition, initial sample mass, time to ignition, and time to flameout were reported for individual experiments where available. For most tests, recording frequencies were close to or equal to 1~Hz. For comparison and averaging, the submitted time-resolved data were linearly interpolated to regular 1~s intervals (1~Hz).
+Key measurement data from cone calorimeter tests include heat release rate normalized by the initial exposed sample area, $\dot{Q}''$~(kW/m$^2$), sample mass, $m$~(g), and in-depth or back-surface temperature, $T_{\rm back}$~(K). Each quantity was reported as a time-resolved measurement. In addition, initial sample mass, time to ignition, and time to flameout were reported for individual experiments when available. For most tests, recording frequencies were close to or equal to 1~Hz. For comparison and averaging, the submitted time-resolved data were linearly interpolated to regular 1~s intervals (1~Hz).
 
 
 \textbf{Data Processing} \\
-When repeated measurements were available (submitted by the same or different lab(s) under the same incident heating conditions), average HRR was calculated at each time step, $t_i$, as the mean value reported from all repeated tests:
+When repeated measurements were available (submitted by the same or different lab(s) under the same incident heating conditions), average HRR was calculated at each time step, $t_i$, as the mean value reported from all repeated tests, j:
 
 \begin{equation}
-  \overline{\dot{Q}i''} =
-  \frac{1}{\sum{j=1}^{N} N_{i,j}}
-  \sum_{j=1}^{N}
+  \overline{\dot{Q}_i''} =
+  \frac{1}{\sum_{j=1}^{N_j} N_{i}}
+  \sum_{j=1}^{N_j}
   \sum_{i'=i-n}^{i+n}
   \dot{Q}_{i',j}''
 \end{equation}
 
-\noindent where $N$ is the number of repeated experiments and $N_{i,j}$ is the number of available measurements from experiment $j$ within the interval $(i-n) \leq i' \leq (i+n)$. Here, $n=2$, corresponding to five consecutive measurements at 1~s intervals and therefore a 4~s time span.
+\noindent where $N_i$ is the number of repeated experiments and $N_{i,j}$ is the number of available measurements from experiment $j$ within the interval $(i-n) \leq i' \leq (i+n)$. Here, $n=2$, corresponding to five consecutive measurements at 1~s intervals.
 
 The standard error of the mean, $\sigma_{\mathrm{mean},i}$, was calculated at each time step, $t_i$, as:
 
 \begin{equation}
   \sigma_{\mathrm{mean},i} =
   \sqrt{
-  \frac{
+  \frac{1}
+  {
+  \left(\displaystyle\sum_{j=1}^{N_j} N_{i}\right)
+  \left(\displaystyle\sum_{j=1}^{N_j} N_{i}-1\right)
+  }
   \displaystyle
-  \sum_{j=1}^{N}
+  \sum_{j=1}^{N_j}
   \sum_{i'=i-n}^{i+n}
   \left(
-  \dot{Q}{i',j}'' -
-  \overline{\dot{Q}{i'}''}
+  \dot{Q}_{i',j}'' -
+  \overline{\dot{Q}_{i}''}
   \right)^2
-  }{
-  \left(\displaystyle\sum_{j=1}^{N} N_{i,j}\right)
-  \left(\displaystyle\sum_{j=1}^{N} N_{i,j}-1\right)
-  }}
+  }
 \end{equation}
 
 \subsubsection{Heat Release Rate}
 
-Heat release rate measurements were available from 91 cone calorimeter experiments conducted by 10 institutions at incident heat fluxes of 25, 30, 45, 50, 60, and 75~kW/m$^2$, as summarised in Table~\ref{Table:Cone_Matrix}. Of these, 70 tests were conducted with the wood grain parallel to the exposed surface and only 21 with the grain perpendicular. Moreover, perpendicular-orientation measurements were provided by only one institution at each heat flux where such data were available, except at 75 kW/m², where two institutions contributed. Consequently, interlaboratory reproducibility for this orientation could not be assessed at most heat fluxes.
+Heat release rate measurements were available from 91 cone calorimeter experiments conducted by 10 institutions at incident heat fluxes of 25~kW/m$^2$, 30~kW/m$^2$, 45~kW/m$^2$, 50~kW/m$^2$, 60~kW/m$^2$, and 75~kW/m$^2$, as summarised in Table~\ref{Table:Cone_Matrix}. Of these, 70 tests were conducted with the wood grain parallel to the exposed surface and only 21 with the grain perpendicular. Moreover, perpendicular-orientation measurements were provided by only one institution at each heat flux where such data were available, except at 75 kW/m², where two institutions contributed. Consequently, interlaboratory reproducibility for this orientation could not be assessed at most heat fluxes.
 Heat release rate measurements from all cone calorimeter experiments, including individual and averaged curves with associated uncertainties, are provided in the Supplemental Information \ref{Cone_HRR}.
 
-The largest datasets, regardless of grain orientation, were obtained at 60, 30, and 50~kW/m$^2$, comprising 24, 20, and 17 experiments, respectively.
+The largest datasets, regardless of grain orientation, were obtained at 30~kW/m$^2$, 50~kW/m$^2$ and 60~kW/m$^2$, comprising 20, 17, and 24 experiments, respectively.
 Figures~\ref{Fig:Cone_30kWindivHRR}, \ref{Fig:Cone_50kWindivHRR}, and \ref{Fig:Cone_60kWindivHRR} show the corresponding individual HRR measurements.
-Most measurements show the typical HRR behaviour observed for charring materials: a rapid increase after ignition, followed by a decrease to a lower, relatively steady value, and a second rise as the sample heats through to its back surface. After the second peak, HRR typically does not return to zero by the end of the test due to continued smouldering of the residual char.
+Most measurements show the typical HRR behavior observed for charring materials: a rapid increase after ignition, followed by a decrease to a lower, relatively steady value, and a second rise as the sample heats through to its back surface. After the second peak, HRR typically does not return to zero by the end of the test due to continued smouldering of the residual char.
 An exception is the measurements submitted by `Mallard' (violet curves in Figs.~\ref{Fig:Cone_30kWindivHRR} and \ref{Fig:Cone_60kWindivHRR}), which exhibit qualitatively different HRR profiles. Unlike the other datasets based on oxygen consumption calorimetry,`Mallard' HRR was determined from exhaust-flow temperature measurements.
-This method yields lower HRR values towards the end of the tests, although ignition and early heat release behaviour are reasonably well captured.
+This method yields lower HRR values towards the end of the tests, although ignition and early heat release behavior are reasonably well captured.
 
 Due to variations in test duration between submissions (i.e., how long samples were allowed to continue smouldering later in each test), care should be taken when comparing quantities that depend on the total area under the HRR curve or on the state of the sample at the end of the measurement, including char/residue yield, total heat released, and heat of combustion.
 
 \begin{figure}
   \centering
   \includegraphics[width=5.5in]{../SCRIPT_FIGURES/Cone/Cone_Wood_30kW_hor_HRR.pdf}
-  \caption{Measured heat release rate in cone calorimeter tests at 30 kW/m$^2$. Curves for each institution represent heat release rate measurements from individual experiments. `Mallard' HRR curves are determined by mass loss calorimetry; all other HRR measurements are determined by oxygen consumption calorimetry. The `Saxony' measurements continue beyond the time range shown; this portion of the data is omitted because HRR changes only marginally during the extended test period.}
+  \caption{Measured heat release rate in cone calorimeter tests at 30~ kW/m$^2$. Curves for each institution represent heat release rate measurements from individual experiments. `Mallard' HRR curves are determined by mass loss calorimetry; all other HRR measurements are determined by oxygen consumption calorimetry. The `Saxony' measurements continue beyond the time range shown; this portion of the data is omitted because HRR changes only marginally during the extended test period.}
   \label{Fig:Cone_30kWindivHRR}
 \end{figure}
 
