@@ -22,15 +22,12 @@ from Utils import DATA_DIR
 #define whether to save files in pdf or png
 ex = 'pdf' #options 'pdf' or 'png
 
-# TO DO: when prelim document pushed to main repo replace
-'../../../matl-db-organizing-committee/' #with
-'../../Documents/'
-
 #region create subdirectories to save plots. 
-base_dir = Path('../../Documents/SCRIPT_FIGURES')
+base_dir = Path('../../Documents/SCRIPT_FIGURES/MaCFP-4/')
 Average_dir = base_dir / 'DSC' / 'Average'
 Average_dir.mkdir(parents=True, exist_ok=True)
-
+Individual_dir = base_dir / 'DSC' / 'Individual'
+Individual_dir.mkdir(parents=True, exist_ok=True)
 
 # ------------------------------------
 #region data
@@ -255,12 +252,12 @@ for series_set in n2_sets:
     latex_lines.append(r'\noindent')
     latex_lines.append(r'\begin{minipage}{0.49\textwidth}')
     latex_lines.append(r'    \centering')
-    latex_lines.append(rf'    \includegraphics[width=\linewidth]{{../SCRIPT_FIGURES/DSC/Average/HF_{series_set}.{ex}}}')
+    latex_lines.append(rf'    \includegraphics[width=\linewidth]{{{Average_dir.as_posix()}/HF_{series_set}.{ex}}}')
     latex_lines.append(r'\end{minipage}')
     latex_lines.append(r'\hfill')
     latex_lines.append(r'\begin{minipage}{0.49\textwidth}')
     latex_lines.append(r'    \centering')
-    latex_lines.append(rf'    \includegraphics[width=\linewidth]{{../SCRIPT_FIGURES/DSC/Average/iHF_{series_set}.{ex}}}')
+    latex_lines.append(rf'    \includegraphics[width=\linewidth]{{{Average_dir.as_posix()}/iHF_{series_set}.{ex}}}')
     latex_lines.append(r'\end{minipage}')
     latex_lines.append('')
     latex_lines.append(r'\vfill')
@@ -302,12 +299,12 @@ for series_set in o2_sets:
     latex_lines.append(r'\noindent')
     latex_lines.append(r'\begin{minipage}{0.49\textwidth}')
     latex_lines.append(r'    \centering')
-    latex_lines.append(rf'    \includegraphics[width=\linewidth]{{../SCRIPT_FIGURES/DSC/Average/HF_{series_set}.{ex}}}')
+    latex_lines.append(rf'    \includegraphics[width=\linewidth]{{{Average_dir.as_posix()}/HF_{series_set}.{ex}}}')
     latex_lines.append(r'\end{minipage}')
     latex_lines.append(r'\hfill')
     latex_lines.append(r'\begin{minipage}{0.49\textwidth}')
     latex_lines.append(r'    \centering')
-    latex_lines.append(rf'    \includegraphics[width=\linewidth]{{../SCRIPT_FIGURES/DSC/Average/iHF_{series_set}.{ex}}}')
+    latex_lines.append(rf'    \includegraphics[width=\linewidth]{{{Average_dir.as_posix()}/iHF_{series_set}.{ex}}}')
     latex_lines.append(r'\end{minipage}')
     latex_lines.append('')
     latex_lines.append(r'\par\vspace{0.5em}')
@@ -548,11 +545,7 @@ for path in TMDSC:
 
 # ------------------------------------
 # region individual DSC plots
-# ------------------------------------
-
-Individual_dir = base_dir / 'DSC' / 'Individual'
-Individual_dir.mkdir(parents=True, exist_ok=True)
-
+# -----------------------------------
 for path in DSC_Data:
     df_raw = pd.read_csv(path)
     if 'Heat Flow Rate (W/g)' not in df_raw.columns or not np.isfinite(df_raw['Heat Flow Rate (W/g)']).any():
@@ -684,14 +677,14 @@ for hr in heating_rates:
         latex_lines.append(r'\noindent')
         latex_lines.append(r'\begin{minipage}{0.49\textwidth}')
         latex_lines.append(r'    \centering')
-        latex_lines.append(rf'    \includegraphics[width=\linewidth]{{../SCRIPT_FIGURES/DSC/Individual/{pair[0].name}}}')
+        latex_lines.append(rf'    \includegraphics[width=\linewidth]{{{Individual_dir.as_posix()}/{pair[0].name}}}')
         latex_lines.append(r'\end{minipage}')
 
         if len(pair) == 2:
             latex_lines.append(r'\hfill')
             latex_lines.append(r'\begin{minipage}{0.49\textwidth}')
             latex_lines.append(r'    \centering')
-            latex_lines.append(rf'    \includegraphics[width=\linewidth]{{../SCRIPT_FIGURES/DSC/Individual/{pair[1].name}}}')
+            latex_lines.append(rf'    \includegraphics[width=\linewidth]{{{Individual_dir.as_posix()}/{pair[1].name}}}')
             latex_lines.append(r'\end{minipage}')
 
         latex_lines.append(r'\par\vspace{0.5em}')

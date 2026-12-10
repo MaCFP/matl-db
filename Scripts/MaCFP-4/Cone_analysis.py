@@ -29,11 +29,11 @@ ex = 'pdf' #options 'pdf' or 'png
 # These definitions should be reviewed if existing datasets are updated or new institutions are added  (last update, Sept 16, 2026).
 
 #region create subdirectories to save plots. 
-base_dir = Path('../../Documents/SCRIPT_FIGURES')
+base_dir = Path('../../Documents/SCRIPT_FIGURES/MaCFP-4')
 Average_dir = base_dir / 'Cone' / 'Average'
 Average_dir.mkdir(parents=True, exist_ok=True)
-Average_dir = base_dir / 'Cone' / 'Individual'
-Average_dir.mkdir(parents=True, exist_ok=True)
+Individual_dir = base_dir / 'Cone' / 'Individual'
+Individual_dir.mkdir(parents=True, exist_ok=True)
 
 # ------------------------------------
 #region data
@@ -1190,7 +1190,7 @@ for flux in cone_flux:
     for i, path in enumerate(flux_files):
         lines += [
             r'\begin{minipage}{0.48\textwidth}',
-            rf'\includegraphics[width=\linewidth]{{../SCRIPT_FIGURES/Cone/Average/{path.name}}}',
+            rf'\includegraphics[width=\linewidth]{{{Average_dir.as_posix()}/{path.name}}}',
             r'\end{minipage}',
             r'\hfill' if i % 2 == 0 else r'\par\noindent'
         ]
@@ -3232,7 +3232,7 @@ for flux, paths in sorted(groups.items()):
     for i, path in enumerate(sorted(paths)):
         lines += [
             r'\begin{minipage}{0.48\textwidth}',
-            rf'\includegraphics[width=\linewidth]{{../SCRIPT_FIGURES/Cone/Average/{path.name}}}',
+            rf'\includegraphics[width=\linewidth]{{{Average_dir.as_posix()}/{path.name}}}',
             r'\end{minipage}',
             r'\hfill' if i % 2 == 0 else r'\par\noindent'
         ]
