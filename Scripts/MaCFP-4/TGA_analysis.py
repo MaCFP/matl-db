@@ -299,9 +299,10 @@ def bold_total_row(latex_str):
 
 
 def main():
-
     #region create subdirectories to save plots. 
-    base_dir = Path('../../Documents/SCRIPT_FIGURES')
+    base_dir = Path('../../Documents/SCRIPT_FIGURES/MaCFP-4/')
+    TGA_dir = base_dir / 'TGA'
+    TGA_dir_str = TGA_dir.as_posix()
     Individual_dir = base_dir / 'TGA' / 'Individual'
     Average_dir = base_dir / 'TGA' / 'Average'
     Individual_dir.mkdir(parents=True, exist_ok=True)
@@ -415,7 +416,7 @@ def main():
         latex_lines.append(r'\begin{figure}[H]')
         latex_lines.append(rf'\noindent\textbf{{$\beta$ = {hr_value}~K/min}}\par\vspace{{0.3em}}')
         latex_lines.append(r'    \centering')
-        latex_lines.append(rf'    \includegraphics[width=0.75\linewidth]{{../SCRIPT_FIGURES/TGA/{pdf_path.name}}}')
+        latex_lines.append(rf'    \includegraphics[width=0.75\linewidth]{{{TGA_dir_str}/{pdf_path.name}}}')
         latex_lines.append(rf'    \caption{{Measured heating-rate profiles for TGA tests conducted at a nominal heating rate of $\beta$~=~{hr_value}~K/min.}}')
         latex_lines.append(r'\end{figure}')
         latex_lines.append('')
@@ -476,9 +477,9 @@ def main():
             # Original normalization
             latex_lines.append(r'\begin{figure}[H]')
             latex_lines.append(r'    \centering')
-            latex_lines.append(rf'    \includegraphics[width=0.48\linewidth]{{../SCRIPT_FIGURES/TGA/{mass_path.name}}}')
+            latex_lines.append(rf'    \includegraphics[width=0.48\linewidth]{{{TGA_dir_str}/{mass_path.name}}}')
             latex_lines.append(r'    \hfill')
-            latex_lines.append(rf'    \includegraphics[width=0.48\linewidth]{{../SCRIPT_FIGURES/TGA/{dmdt_path.name}}}')
+            latex_lines.append(rf'    \includegraphics[width=0.48\linewidth]{{{TGA_dir_str}/{dmdt_path.name}}}')
             latex_lines.append(rf'    \caption{{Normalized mass (left) and normalized mass loss rate (right) for TGA tests conducted in pure nitrogen at a nominal heating rate of $\beta={hr_value}$~K/min.}}')
             latex_lines.append(r'\end{figure}')
             latex_lines.append('')
@@ -486,9 +487,9 @@ def main():
             # Normalization by mass at 400 K
             # latex_lines.append(r'\begin{figure}[H]')
             # latex_lines.append(r'    \centering')
-            # latex_lines.append(rf'    \includegraphics[width=0.48\linewidth]{{../SCRIPT_FIGURES/TGA/{mass_400_path.name}}}')
+            # latex_lines.append(rf'    \includegraphics[width=0.48\linewidth]{{{TGA_dir_str}/{mass_400_path.name}}}')
             # latex_lines.append(r'    \hfill')
-            # latex_lines.append(rf'    \includegraphics[width=0.48\linewidth]{{../SCRIPT_FIGURES/TGA/{dmdt_400_path.name}}}')
+            # latex_lines.append(rf'    \includegraphics[width=0.48\linewidth]{{{TGA_dir_str}/{dmdt_400_path.name}}}')
             # latex_lines.append(rf'    \caption{{Mass normalized by the mass at 400~K (left) and corresponding normalized mass loss rate (right) for TGA tests conducted in pure nitrogen at a nominal heating rate of $\beta={hr_value}$~K/min.}}')
             # latex_lines.append(r'\end{figure}')
             # latex_lines.append('')
@@ -555,18 +556,18 @@ def main():
 
             latex_lines.append(r'\begin{figure}[H]')
             latex_lines.append(r'    \centering')
-            latex_lines.append(rf'    \includegraphics[width=0.48\linewidth]{{../SCRIPT_FIGURES/TGA/{mass_path.name}}}')
+            latex_lines.append(rf'    \includegraphics[width=0.48\linewidth]{{{TGA_dir_str}/{mass_path.name}}}')
             latex_lines.append(r'    \hfill')
-            latex_lines.append(rf'    \includegraphics[width=0.48\linewidth]{{../SCRIPT_FIGURES/TGA/{dmdt_path.name}}}')
+            latex_lines.append(rf'    \includegraphics[width=0.48\linewidth]{{{TGA_dir_str}/{dmdt_path.name}}}')
             latex_lines.append(rf'    \caption{{Normalized mass (left) and normalized mass loss rate (right) for TGA tests conducted in an atmosphere containing {oxygen}~\% oxygen at a nominal heating rate of $\beta$~=~{hr_value}~K/min.}}')
             latex_lines.append(r'\end{figure}')
             latex_lines.append('')
 
             # latex_lines.append(r'\begin{figure}[H]')
             # latex_lines.append(r'    \centering')
-            # latex_lines.append(rf'    \includegraphics[width=0.48\linewidth]{{../SCRIPT_FIGURES/TGA/{mass_400_path.name}}}')
+            # latex_lines.append(rf'    \includegraphics[width=0.48\linewidth]{{{TGA_dir_str}/{mass_400_path.name}}}')
             # latex_lines.append(r'    \hfill')
-            # latex_lines.append(rf'    \includegraphics[width=0.48\linewidth]{{../SCRIPT_FIGURES/TGA/{dmdt_400_path.name}}}')
+            # latex_lines.append(rf'    \includegraphics[width=0.48\linewidth]{{{TGA_dir_str}/{dmdt_400_path.name}}}')
             # latex_lines.append(rf'    \caption{{Mass normalized by the mass at 400~K (left) and corresponding normalized mass loss rate (right) for TGA tests conducted in an atmosphere containing {oxygen}~\% oxygen at a nominal heating rate of $\beta={hr_value}$~K/min.}}')
             # latex_lines.append(r'\end{figure}')
             # latex_lines.append('')
@@ -1152,7 +1153,7 @@ def main():
             if i % 2 == 0:
                 latex_lines.append(r'\begin{minipage}{0.5\textwidth}')
                 latex_lines.append(r'    \begin{figure}[H]')
-                latex_lines.append(rf'        {{\includegraphics[width=3.25in]{{../SCRIPT_FIGURES/TGA/Average/{set_name}.pdf}}}}\\')
+                latex_lines.append(rf'        {{\includegraphics[width=3.25in]{{{Average_dir.as_posix()}/{set_name}.pdf}}}}\\')
                 latex_lines.append(r'    \end{figure}')
                 latex_lines.append(r'\end{minipage}')
 
@@ -1160,7 +1161,7 @@ def main():
             else:
                 latex_lines.append(r'\begin{minipage}{0.35\textwidth}')
                 latex_lines.append(r'    \begin{figure}[H]')
-                latex_lines.append(rf'        {{\includegraphics[width=3.25in]{{../SCRIPT_FIGURES/TGA/Average/{set_name}.pdf}}}}\\')
+                latex_lines.append(rf'        {{\includegraphics[width=3.25in]{{{Average_dir.as_posix()}/{set_name}.pdf}}}}\\')
                 latex_lines.append(r'    \end{figure}')
                 latex_lines.append(r'\end{minipage}\\')
                 latex_lines.append('')
@@ -1224,13 +1225,13 @@ def main():
             if i % 2 == 0:
                 latex_lines.append(r'\begin{minipage}{0.5\textwidth}')
                 latex_lines.append(r'    \begin{figure}[H]')
-                latex_lines.append(rf'        {{\includegraphics[width=3.25in]{{../SCRIPT_FIGURES/TGA/Average/{set_name}.pdf}}}}\\')
+                latex_lines.append(rf'        {{\includegraphics[width=3.25in]{{{Average_dir.as_posix()}/{set_name}.pdf}}}}\\')
                 latex_lines.append(r'    \end{figure}')
                 latex_lines.append(r'\end{minipage}')
             else:
                 latex_lines.append(r'\begin{minipage}{0.35\textwidth}')
                 latex_lines.append(r'    \begin{figure}[H]')
-                latex_lines.append(rf'        {{\includegraphics[width=3.25in]{{../SCRIPT_FIGURES/TGA/Average/{set_name}.pdf}}}}\\')
+                latex_lines.append(rf'        {{\includegraphics[width=3.25in]{{{Average_dir.as_posix()}/{set_name}.pdf}}}}\\')
                 latex_lines.append(r'    \end{figure}')
                 latex_lines.append(r'\end{minipage}\\')
                 latex_lines.append('')

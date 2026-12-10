@@ -24,7 +24,7 @@ ex = 'pdf' #options 'pdf' or 'png
 
 
 #region create subdirectories to save plots. 
-base_dir = Path('../../Documents/SCRIPT_FIGURES')
+base_dir = Path('../../Documents/SCRIPT_FIGURES/MaCFP-4/')
 Individual_dir = base_dir / 'Reflectivity' / 'Individual'
 Average_dir = base_dir / 'Reflectivity' / 'Average'
 Individual_dir.mkdir(parents=True, exist_ok=True)

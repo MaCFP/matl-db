@@ -5,12 +5,8 @@ from pathlib import Path
 #region Save plots as pdf or png
 ex = 'pdf' #options 'pdf' or 'png
 
-# TO DO: when prelim document pushed to main repo replace
-'../../../matl-db-organizing-committee/' #with
-'../../Documents/'
-
 #region create subdirectories to save plots. 
-base_dir = Path('../../Documents/SCRIPT_FIGURES')
+base_dir = Path('../../Documents/SCRIPT_FIGURES/MaCFP-4/')
 Composition_dir = base_dir / 'Composition'
 Composition_dir.mkdir(parents=True, exist_ok=True)
 

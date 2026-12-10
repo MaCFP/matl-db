@@ -26,7 +26,7 @@ ex = 'pdf' #options 'pdf' or 'png
 
 
 #region create subdirectories to save plots.
-base_dir = Path('../../Documents/SCRIPT_FIGURES')
+base_dir = Path('../../Documents/SCRIPT_FIGURES/MaCFP-4/')
 Average_dir = base_dir / 'MCC' / 'Average'
 Average_dir.mkdir(parents=True, exist_ok=True)
 Baseline_dir = base_dir / 'MCC' / 'Baseline'
