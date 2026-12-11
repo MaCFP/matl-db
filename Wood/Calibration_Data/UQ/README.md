@@ -93,9 +93,9 @@ All samples were stored in an environment at room temperature ~23 °C and approx
 
 | Test Name | Heat Flux (kW/m²) | Heater Temperature (K) | Initial sample mass (g) | Final Thickness (cm) | t_ign (s) | t_flameout (s) |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
-| UQ_Wood_Cone_60kW_hor_Parallel_R1 | 60 | 1033 | 86.9 | 2.15 | 15 | 908 |
-| UQ_Wood_Cone_60kW_hor_Parallel_R2 | 60 | 1033 | 88.65 | 2.20 | 10 | 920 |
-| UQ_Wood_Cone_60kW_hor_Parallel_R3 | 60 | 1033 | 91.42 | 2.15 | 14 | 918 |
+| UQ_Wood_Cone_60kW_hor_Perpendicular_R1 | 60 | 1033 | 86.9 | 2.15 | 15 | 908 |
+| UQ_Wood_Cone_60kW_hor_Perpendicular_R2 | 60 | 1033 | 88.65 | 2.20 | 10 | 920 |
+| UQ_Wood_Cone_60kW_hor_Perpendicular_R3 | 60 | 1033 | 91.42 | 2.15 | 14 | 918 |
 
 * Notes: Tests conducted at 30 KWm-2 encountered issues of the pilot. Test data was therefore not included. Mass measurements from tests conducted at 60 KWm-2 exhibited unexpected fluctuations.
 
