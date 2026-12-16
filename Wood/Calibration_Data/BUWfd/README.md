@@ -73,9 +73,9 @@ The data was interpolated to match a 0.5 K spacing, as requested by MaCFP.Note t
 
 | Test Name                       | Heat Flux (kW/m2) | Heater Temperature (K) | Initial sample mass (g) | Thickness (cm) | Grain orientation (-) | t_ign (s) | t_flameout (s) |
 |---------------------------------|:-----------------:|:----------------------:|:-----------------------:|:--------------:|:---------------------:|:---------:|:--------------:|
-| BUWfd_Wood_Cone_30kW_hor_R1.csv |        30         |           -            |         102.14          |      2.55      |       parallel        |    34     |      1774      |
-| BUWfd_Wood_Cone_30kW_hor_R2.csv |        30         |           -            |          91.28          |      2.55      |       parallel        |    37     |      1723      |
-| BUWfd_Wood_Cone_50kW_hor_R1.csv |        50         |           -            |         103.69          |      2.55      |       parallel        |     9     |      1448      |
-| BUWfd_Wood_Cone_50kW_hor_R2.csv |        50         |           -            |          96.28          |      2.55      |       parallel        |    10     |      1372      |
-| BUWfd_Wood_Cone_60kW_hor_R1.csv |        60         |           -            |          96.09          |      2.55      |       parallel        |     7     |      1237      |
-| BUWfd_Wood_Cone_60kW_hor_R2.csv |        60         |           -            |         106.90          |      2.55      |       parallel        |     6     |      1429      |
+| BUWfd_Wood_Cone_30kW_hor_R1.csv |        30         |           -            |         102.14          |      2.55      |       perpendicular        |    34     |      1774      |
+| BUWfd_Wood_Cone_30kW_hor_R2.csv |        30         |           -            |          91.28          |      2.55      |       perpendicular        |    37     |      1723      |
+| BUWfd_Wood_Cone_50kW_hor_R1.csv |        50         |           -            |         103.69          |      2.55      |       perpendicular        |     9     |      1448      |
+| BUWfd_Wood_Cone_50kW_hor_R2.csv |        50         |           -            |          96.28          |      2.55      |       perpendicular        |    10     |      1372      |
+| BUWfd_Wood_Cone_60kW_hor_R1.csv |        60         |           -            |          96.09          |      2.55      |       perpendicular        |     7     |      1237      |
+| BUWfd_Wood_Cone_60kW_hor_R2.csv |        60         |           -            |         106.90          |      2.55      |       perpendicular       |     6     |      1429      |
