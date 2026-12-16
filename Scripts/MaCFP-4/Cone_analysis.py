@@ -274,8 +274,8 @@ def average_cone_series(series_name: str, exclude: Optional[Union[str, List[str]
             suffixes=("", f" {int(len(merged_df.columns)/2+0.5)}"),
         )
   
-    merged_df.rename(columns={'HRR (kW/m2)': "HRR (kW/m2) 1"}, inplace=True)
-    merged_df.rename(columns={'Mass (g)': "Mass (g) 1"}, inplace=True)
+    merged_df.rename(columns={'HRR (kW/m2)': "HRR (kW/m2) 1"})
+    merged_df.rename(columns={'Mass (g)': "Mass (g) 1"})
 
     #average
     time_cols = merged_df.filter(regex=r'^Time \(s\)').columns
@@ -348,7 +348,7 @@ def average_cone_grain_series(series_name: str, exclude: Optional[Union[str, Lis
             suffixes=("", f" {int(len(merged_df.columns)/2+0.5)}"),
         )
 
-    merged_df.rename(columns={'HRR (kW/m2)': "HRR (kW/m2) 1"}, inplace=True)
+    merged_df.rename(columns={'HRR (kW/m2)': "HRR (kW/m2) 1"})
 
     HRR_cols = merged_df.filter(regex=r'^HRR \(kW/m2\)').columns
 
@@ -405,10 +405,7 @@ def average_cone_paths(paths):
             suffixes=("", f" {int(len(merged_df.columns)/2+0.5)}")
         )
 
-    merged_df.rename(
-        columns={'HRR (kW/m2)': "HRR (kW/m2) 1"},
-        inplace=True
-    )
+    merged_df.rename(columns={'HRR (kW/m2)': "HRR (kW/m2) 1"})
 
     HRR_cols = merged_df.filter(regex=r'^HRR \(kW/m2\)').columns
 
@@ -479,8 +476,8 @@ def average_Gas_series(series_name: str)->pd.DataFrame:
             suffixes=("", f" {int(len(merged_df.columns)/2+0.5)}"),
         )
   
-    merged_df.rename(columns={'Mass (g)': "Mass (g) 1"}, inplace=True)
-    merged_df.rename(columns={'dm/dt': "dm/dt 1"}, inplace=True)
+    merged_df.rename(columns={'Mass (g)': "Mass (g) 1"})
+    merged_df.rename(columns={'dm/dt': "dm/dt 1"})
 
     #average
     time_cols = merged_df.filter(regex=r'^Time \(s\)').columns
@@ -533,7 +530,7 @@ def average_gasification_paths(paths):
     for df in Dataframes[1:]:
         merged_df = pd.merge(merged_df, df, on="Time (s)", how="outer", suffixes=("", f" {int(len(merged_df.columns)/2+0.5)}"))
 
-    merged_df.rename(columns={'MLR': 'MLR 1'}, inplace=True)
+    merged_df.rename(columns={'MLR': 'MLR 1'})
 
     MLR_cols = merged_df.filter(regex=r'^MLR').columns
 
@@ -1141,16 +1138,16 @@ for idx,set in enumerate(Cone_sets):
 
         ax_HRR.plot(df['Time (s)'], df['HRR (kW/m2)'], '-', color='black', linewidth=0.2)
 
-    Average_values.at[idx, 'ignition time calculated'] = np.mean(ignition_time_calculated_list)
-    Average_values.at[idx, 'std ignition time calculated'] = np.std(ignition_time_calculated_list, ddof=1)
+    Average_values.loc[idx, 'ignition time calculated'] = np.mean(ignition_time_calculated_list)
+    Average_values.loc[idx, 'std ignition time calculated'] = np.std(ignition_time_calculated_list, ddof=1)
 
     reported = np.array(ignition_time_reported_list, dtype=float)
     reported = reported[~np.isnan(reported)]
 
-    Average_values.at[idx, 'ignition time reported'] = np.mean(reported) if len(reported) > 0 else np.nan
-    Average_values.at[idx, 'std ignition time reported'] = np.std(reported, ddof=1) if len(reported) > 1 else np.nan
-    Average_values.at[idx, 'HOC'] = np.mean(HOC_list)
-    Average_values.at[idx, 'std HOC'] = np.std(HOC_list, ddof=1)
+    Average_values.loc[idx, 'ignition time reported'] = np.mean(reported) if len(reported) > 0 else np.nan
+    Average_values.loc[idx, 'std ignition time reported'] = np.std(reported, ddof=1) if len(reported) > 1 else np.nan
+    Average_values.loc[idx, 'HOC'] = np.mean(HOC_list)
+    Average_values.loc[idx, 'std HOC'] = np.std(HOC_list, ddof=1) if len(HOC_list) > 1 else np.nan
 
     # Set lower limits of both y-axes to 0
     ax_HRR.set_ylim(bottom=0)
@@ -1645,7 +1642,7 @@ for series in [f'Cone_{flux}_hor' for flux in cone_flux]:
         for df in Dataframes[1:]:
             merged_df = pd.merge(merged_df, df, on="Time (s)", how="outer", suffixes=("", f" {int(len(merged_df.columns)/2+0.5)}"))
 
-        merged_df.rename(columns={'HRR (kW/m2)': "HRR (kW/m2) 1"}, inplace=True)
+        merged_df.rename(columns={'HRR (kW/m2)': "HRR (kW/m2) 1"})
         HRR_cols = merged_df.filter(regex=r'^HRR \(kW/m2\)').columns
         df_average = pd.DataFrame({'Time (s)': merged_df['Time (s)']})
 
@@ -1769,7 +1766,7 @@ for flux in cone_flux_both:
         for df in Dataframes[1:]:
             merged_df = pd.merge(merged_df, df, on="Time (s)", how="outer", suffixes=("", f" {int(len(merged_df.columns)/2+0.5)}"))
 
-        merged_df.rename(columns={'HRR (kW/m2)': "HRR (kW/m2) 1"}, inplace=True)
+        merged_df.rename(columns={'HRR (kW/m2)': "HRR (kW/m2) 1"})
         HRR_cols = merged_df.filter(regex=r'^HRR \(kW/m2\)').columns
         df_average = pd.DataFrame({'Time (s)': merged_df['Time (s)']})
 
