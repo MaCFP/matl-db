@@ -475,7 +475,7 @@ In cone calorimetry experiments, gram-scale samples (typically 10~$\times$~10~cm
 
 Cone calorimeter test results can be used to determine a material's effective heat of combustion ($\Delta H_{\rm{c}}$ [kJ/g]) and representative burning behavior of a cross-section of a material or product in response to known heating conditions. In this pyrolysis model calibration exercise, some experimentalists were able to repeat cone calorimeter experiments in which the wood grain orientation was aligned parallel or perpendicular to the sample's top surface (different sample types were provided, cut from different cross sections of boards otherwise obtained from the same trees). Multiple labs also repeated experiments including measurements of back, front, and/or in-depth temperature rise of wood samples during heating.
 
-Ten institutions submitted experimental measurements from 91 unique cone calorimeter tests conducted using an applied external heat flux of 25~kW/m$^2$, 30~kW/m$^2$, 45~kW/m$^2$, 50~kW/m$^2$, 60~kW/m$^2$, and 75~kW/m$^2$. For all of these tests, samples were 25~mm thick and 10~cm square. Tests were conducted both with and without frames using a variety of backing insulation layers. Both of these features impact the burning behavior of samples during experiments. Additional information, including apparatus specifications and calibration details, backing insulation thermal conductivity, and sample preparation, conditioning, and testing procedure, is provided in the README files for each experiment, which can be found in the MaCFP repository \href{https://github.com/MaCFP/matl-db}{https://github.com/MaCFP/matl-db}. Table~\ref{Table:Cone_Matrix} lists the number of cone calorimeter experiments conducted under each combination of test conditions.
+Ten institutions submitted experimental measurements from 92 unique cone calorimeter tests conducted using an applied external heat flux of 25~kW/m$^2$, 30~kW/m$^2$, 45~kW/m$^2$, 50~kW/m$^2$, 60~kW/m$^2$, and 75~kW/m$^2$. For all of these tests, samples were 25~mm thick and 100~cm$^2$. Tests were conducted both with and without frames using a variety of backing insulation layers. Both of these features impact the burning behavior of samples during experiments. Additional information, including apparatus specifications and calibration details, backing insulation thermal conductivity, and sample preparation, conditioning, and testing procedure, is provided in the README files for each experiment, which can be found in the MaCFP repository \href{https://github.com/MaCFP/matl-db}{https://github.com/MaCFP/matl-db}. Table~\ref{Table:Cone_Matrix} lists the number of cone calorimeter experiments conducted under each combination of test conditions.
 %**should we mention grain orientation somewhere? maybe at a figure to clarify what is what?
 
 \begin{table}[ht]
@@ -1456,11 +1456,17 @@ The standard error of the mean, $\sigma_{\mathrm{mean},i}$, was calculated at ea
 
 \subsubsection{Heat Release Rate}
 
-Heat release rate measurements were available from 91 cone calorimeter experiments conducted by 10 institutions at incident heat fluxes of 25~kW/m$^2$, 30~kW/m$^2$, 45~kW/m$^2$, 50~kW/m$^2$, 60~kW/m$^2$, and 75~kW/m$^2$, as summarised in Table~\ref{Table:Cone_Matrix}. Of these, 70 tests were conducted with the wood grain parallel to the exposed surface and only 21 with the grain perpendicular. Moreover, perpendicular-orientation measurements were provided by only one institution at each heat flux where such data were available, except at 75 kW/m², where two institutions contributed. Consequently, interlaboratory reproducibility for this orientation could not be assessed at most heat fluxes.
-Heat release rate measurements from all cone calorimeter experiments, including individual and averaged curves with associated uncertainties, are provided in the Supplemental Information \ref{Cone_HRR}.
+Heat release rate measurements were available from 92 cone calorimeter experiments conducted by 10 institutions at incident heat fluxes of 25~kW/m$^2$, 30~kW/m$^2$, 45~kW/m$^2$, 50~kW/m$^2$, 60~kW/m$^2$, and 75~kW/m$^2$, as summarized in Table~\ref{Table:Cone_Matrix}. Of these, 62 tests were conducted with the wood grain perpendicular to the exposed surface and only 30 with the grain parallel. Figure~\ref{Fig:Cone_parallel_perpendicular} illustrates the parallel and perpendicular grain orientation convention used in this document and on the repository. For brevity, the main text of this document plots cone calorimeter measurement data only when multiple labs submitted repeated measurements under the same test conditions. Heat release rate measurements from all cone calorimeter experiments, including individual and averaged curves with associated uncertainties, are provided in the Supplemental Information \ref{Cone_HRR}.
+\begin{figure}
+	\centering
+	\includegraphics[width=2.5in]{../FIGURES/MaCFP_Wood_Orientation.png}
+	\caption{Wood grain orientation.}
+	\label{Fig:Cone_parallel_perpendicular}
+\end{figure}
 
-The largest datasets, regardless of grain orientation, were obtained at 30~kW/m$^2$, 50~kW/m$^2$ and 60~kW/m$^2$, comprising 20, 17, and 24 experiments, respectively.
-Figures~\ref{Fig:Cone_30kWindivHRR}, \ref{Fig:Cone_50kWindivHRR}, and \ref{Fig:Cone_60kWindivHRR} show the corresponding individual HRR measurements.
+
+
+The largest datasets, regardless of grain orientation, were obtained at 30~kW/m$^2$, 50~kW/m$^2$ and 60~kW/m$^2$, comprising 20, 18, and 24 experiments, respectively. Figures~\ref{Fig:Cone_30kWindivHRR}, \ref{Fig:Cone_50kWindivHRR}, and \ref{Fig:Cone_60kWindivHRR} show the corresponding individual HRR measurements.
 Most measurements show the typical HRR behavior observed for charring materials: a rapid increase after ignition, followed by a decrease to a lower, relatively steady value, and a second rise as the sample heats through to its back surface. After the second peak, HRR typically does not return to zero by the end of the test due to continued smouldering of the residual char.
 An exception is the measurements submitted by `Mallard' (violet curves in Figs.~\ref{Fig:Cone_30kWindivHRR} and \ref{Fig:Cone_60kWindivHRR}), which exhibit qualitatively different HRR profiles. Unlike the other datasets based on oxygen consumption calorimetry,`Mallard' HRR was determined from exhaust-flow temperature measurements.
 This method yields lower HRR values towards the end of the tests, although ignition and early heat release behavior are reasonably well captured.
@@ -1553,16 +1559,7 @@ The corresponding comparisons for the remaining incident heat fluxes for which m
 
 Time to ignition, $t_{\rm ign}$, an important value especially for fire growth prediction, was primarily determined from the measured HRR in each cone calorimeter experiment as the first time at which $\dot{Q}'' \ge 24$~kW/m$^2$~\cite{lyon2007criteria, DietenbergerHasburghYedinak2021}. This value was identified as an ignition criterion for a variety of combustible solids and was confirmed to be consistent with the ignition of wood~\cite{DietenbergerHasburghYedinak2021}. Calculated ignition times were only determined for experiments in which this threshold was reached. 
 To assess the consistency of the HRR-based ignition criterion with direct experimental observations, ignition times reported by the contributing institutions were also considered where available.
-The arithmetic mean and standard deviation of the time to ignition are reported in Table~\ref{tab:wood_cone_results} for repeated measurements from all institutions that submitted cone calorimeter data. For each quantity, the uncertainty reported in the table corresponds to one standard deviation of the repeated measurements at a given exposure condition.
-
-
-\begin{table}[htbp]
-\centering
-\caption{Summary of cone calorimeter results: reported and calculated time to ignition, $t_{\rm ign}$~(s), and heat of combustion, HOC~(kJ/g of mass lost). Values are reported as arithmetic mean $\pm$ one standard deviation for repeated measurements.}
-\label{tab:wood_cone_results}
-\small
-\input{../SCRIPT_FIGURES/MaCFP-4/Cone/Cone_Values.tex}
-\end{table}
+The arithmetic mean and standard deviation of the time to ignition are reported in Table~\ref{tab:astm_repeatability} for repeated measurements from all institutions that submitted cone calorimeter data. For each quantity, the uncertainty reported in the table corresponds to one standard deviation of the repeated measurements at a given exposure condition.
 
 Figure~\ref{Fig:Cone_Ignition_time_calculated_vs_reported} compares the calculated and reported ignition times for experiments for which both values were available. In most cases, the two values show relatively good agreement, with differences typically limited to a few seconds. However, calculated ignition times tend to be slightly higher than the corresponding reported values. This difference may partly reflect uncertainties in the reported ignition times, including operator judgement and difficulties in identifying the exact onset of sustained flaming during the experiments. 
 Furthermore, discrepancies between calculated and reported ignition times may partly arise from differences in time synchronisation or data acquisition resolution. For example,in the originally submitted `Rouen' data,  reported ignition times were found to precede a noticeable increase in HRR by approximately 10--15~s in some experiments. HRR data was resubmitted after correcting for oxygen delay time, excluding this discrepancy. In addition, data from `Pekin' were recorded at 5~s intervals, limiting the temporal resolution of ignition time determination. 
@@ -1661,7 +1658,7 @@ Consequently, the estimated critical heat flux values should be interpreted with
 Effective heat of combustion, $\Delta H_{\rm c}$, was calculated based on cone calorimeter measurements as the total energy released per gram of mass lost (kJ/g). The total energy release was determined by integrating the measured HRR between the first and last times at which $\dot{Q}'' \ge 24$~kW/m$^2$, using the same threshold as for the calculated time to ignition. The resulting energy was divided by the corresponding mass loss over this interval. To assess the influence of the ignition time definition on effective heat of combustion, calculation was also performed using the ignition time reported by the contributing institutions as the beginning of the integration interval, while keeping the end unchanged.
 Figure~\ref{Fig:Cone_HOC_calculated_vs_reported} indicates that the choice of ignition time definition has a negligible effect on the calculated effective heat of combustion. Therefore, only values obtained using the HRR-based ignition criterion are considered in the subsequent analysis.
 
-The arithmetic mean and standard deviation of $\Delta H_{\rm c}$ are reported in Table~\ref{tab:wood_cone_results} for repeated measurements from all institutions that submitted cone calorimeter data. The reported variability corresponds to one standard deviation of the repeated measurements at a given exposure condition.
+The arithmetic mean and standard deviation of $\Delta H_{\rm c}$ are reported in Table~\ref{tab:astm_repeatability} for repeated measurements from all institutions that submitted cone calorimeter data. The reported variability corresponds to one standard deviation of the repeated measurements at a given exposure condition.
 
 \begin{figure}[h!]
   \centering
@@ -1823,43 +1820,25 @@ The results show no clear relationship between initial specimen density and eith
 \includegraphics[width=\linewidth]{../SCRIPT_FIGURES/MaCFP-4/Cone/Cone_Density_vs_Ignition_calculated_30kW.pdf}
 \end{subfigure}
 \begin{subfigure}[b]{0.49\textwidth}
-\includegraphics[width=\linewidth]{../SCRIPT_FIGURES/MaCFP-4/Cone/Cone_Density_vs_Ignition_reported_30kW.pdf}
+\includegraphics[width=\linewidth]{../SCRIPT_FIGURES/MaCFP-4/Cone/Cone_Density_vs_HOC_30kW.pdf}
 \end{subfigure}
 
 \begin{subfigure}[b]{0.49\textwidth}
 \includegraphics[width=\linewidth]{../SCRIPT_FIGURES/MaCFP-4/Cone/Cone_Density_vs_Ignition_calculated_50kW.pdf}
 \end{subfigure}
 \begin{subfigure}[b]{0.49\textwidth}
-\includegraphics[width=\linewidth]{../SCRIPT_FIGURES/MaCFP-4/Cone/Cone_Density_vs_Ignition_reported_50kW.pdf}
+\includegraphics[width=\linewidth]{../SCRIPT_FIGURES/MaCFP-4/Cone/Cone_Density_vs_HOC_50kW.pdf}
 \end{subfigure}
 
 \begin{subfigure}[b]{0.49\textwidth}
 \includegraphics[width=\linewidth]{../SCRIPT_FIGURES/MaCFP-4/Cone/Cone_Density_vs_Ignition_calculated_60kW.pdf}
 \end{subfigure}
 \begin{subfigure}[b]{0.49\textwidth}
-\includegraphics[width=\linewidth]{../SCRIPT_FIGURES/MaCFP-4/Cone/Cone_Density_vs_Ignition_reported_60kW.pdf}
-\end{subfigure}
-
-\caption{Relationship between initial specimen density and calculated (left) or reported (right) ignition time at incident heat fluxes of 30~kW/m$^2$, 50~kW/m$^2$ and 60~kW/m$^2$ (top to bottom). The initial specimen masses corresponding to the minimum and maximum densities at each incident heat flux are indicated by arrows.}
-\label{Fig:Cone_Density_vs_Ignition}
-\end{figure}
-
-\begin{figure}[p]
-\centering
-\begin{subfigure}[b]{0.65\textwidth}
-\includegraphics[width=\linewidth]{../SCRIPT_FIGURES/MaCFP-4/Cone/Cone_Density_vs_HOC_30kW.pdf}
-\end{subfigure}
-
-\begin{subfigure}[b]{0.65\textwidth}
-\includegraphics[width=\linewidth]{../SCRIPT_FIGURES/MaCFP-4/Cone/Cone_Density_vs_HOC_50kW.pdf}
-\end{subfigure}
-
-\begin{subfigure}[b]{0.65\textwidth}
 \includegraphics[width=\linewidth]{../SCRIPT_FIGURES/MaCFP-4/Cone/Cone_Density_vs_HOC_60kW.pdf}
 \end{subfigure}
 
-\caption{Relationship between initial specimen density and heat of combustion at incident heat fluxes of 30~kW/m$^2$, 50~kW/m$^2$ and 60~kW/m$^2$ (top to bottom). The initial specimen masses corresponding to the minimum and maximum densities at each incident heat flux are indicated by arrows.}
-\label{Fig:Cone_Density_vs_HOC}
+\caption{Relationship between initial specimen density and calculated ignition time (left) and  heat of combustion (right) at incident heat fluxes of 30~kW/m$^2$, 50~kW/m$^2$ and 60~kW/m$^2$ (top to bottom). The initial specimen masses corresponding to the minimum and maximum densities at each incident heat flux are indicated by arrows.}
+\label{Fig:Cone_Density_vs_Ignition}
 \end{figure}
 
 
