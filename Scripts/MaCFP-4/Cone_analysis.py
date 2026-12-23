@@ -20,9 +20,6 @@ from Utils import DATA_DIR
 #region Save plots as pdf or png
 ex = 'pdf' #options 'pdf' or 'png
 
-# TO DO: when prelim document pushed to main repo replace
-'../../../matl-db-organizing-committee/' #with
-'../../Documents/'
 
 # NOTE: Sample areas are currently defined manually in get_cone_area() and get_gas_area() because the relevant
 # information is not reported consistently in the submitted README files.
@@ -1012,7 +1009,9 @@ for series in unique_conditions_cone_material:
         label, color = label_def(path.stem.split('_')[0])
 
         grain_orientation = get_grain_orientation(path)
+
         linestyle = '-' if grain_orientation == 'Parallel' else (0, (1, 2))
+        #linestyle = '-' if grain_orientation == 'Parallel' else (0, (5, 2, 1, 2))
 
         # Skip MLR plot if mass data contain NaN or Inf
         if np.isfinite(df['Mass (g)']).all():
@@ -1438,7 +1437,6 @@ for flux in cone_flux:
         })
 
 density_values = [item['density'] for item in density_ignition_results]
-
 density_margin = 0.05 * (max(density_values) - min(density_values))
 density_xlim = (min(density_values) - density_margin, max(density_values) + density_margin)
 
@@ -3602,7 +3600,7 @@ latex_string = '\n'.join(new_lines)
 
 latex_string = latex_string.replace(
     '\\end{tabular}',
-    '\\end{tabular}\n\\\\\n$^*$ Perpendicular grain orientation assumed when not explicitly specified in the original dataset filenames.'
+    '\\end{tabular}\n\\smallskip\n$^*$ Perpendicular grain orientation assumed when not explicitly specified in the original dataset filenames.'
 )
 
 with open(str(base_dir) + '/Cone/Cone_ASTM_Repeatability.tex', 'w') as f:
